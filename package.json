@@ -1,0 +1,14 @@
+{
+  "name": "xianyu-ai-ops-assistant",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/desktop"
+  ],
+  "scripts": {
+    "dev:backend": "python -m uvicorn app.main:app --app-dir apps/backend --reload --host 127.0.0.1 --port 8000",
+    "dev:desktop": "npm --workspace apps/desktop run dev",
+    "build:desktop": "npm --workspace apps/desktop run build",
+    "test:backend": "python -m unittest discover -s apps/backend/tests -p \"test_*.py\""
+  }
+}
